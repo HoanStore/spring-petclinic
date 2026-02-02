@@ -20,6 +20,7 @@ import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 /**
  * Repository class for <code>Owner</code> domain objects. All method names are compliant
@@ -58,5 +59,19 @@ public interface OwnerRepository extends JpaRepository<Owner, Integer> {
 	 * input for id)
 	 */
 	Optional<Owner> findById(Integer id);
+
+	/**
+	 * Count the total number of pets in the system.
+	 * @return the total count of pets
+	 */
+	@Query("SELECT COUNT(p) FROM Pet p")
+	long countPets();
+
+	/**
+	 * Count the total number of visits in the system.
+	 * @return the total count of visits
+	 */
+	@Query("SELECT COUNT(v) FROM Visit v")
+	long countVisits();
 
 }

@@ -5,6 +5,47 @@
 <body>
 
   <h2 th:text="#{welcome}">Welcome</h2>
+
+  <!-- Statistics Dashboard -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Owners</h5>
+          <h2 class="card-text" th:text="${ownerCount}">0</h2>
+          <p class="card-text"><small>Total registered owners</small></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Pets</h5>
+          <h2 class="card-text" th:text="${petCount}">0</h2>
+          <p class="card-text"><small>Total registered pets</small></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Vets</h5>
+          <h2 class="card-text" th:text="${vetCount}">0</h2>
+          <p class="card-text"><small>Total veterinarians</small></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Visits</h5>
+          <h2 class="card-text" th:text="${visitCount}">0</h2>
+          <p class="card-text"><small>Total visits recorded</small></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="row">
     <div class="col-md-12">
       <img class="img-responsive" src="../static/resources/images/pets.png" th:src="@{/resources/images/pets.png}" />

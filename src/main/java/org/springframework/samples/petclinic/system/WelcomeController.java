@@ -16,14 +16,38 @@
 
 package org.springframework.samples.petclinic.system;
 
+import org.springframework.samples.petclinic.owner.OwnerRepository;
+import org.springframework.samples.petclinic.vet.VetRepository;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 class WelcomeController {
 
+	private final OwnerRepository ownerRepository;
+
+	private final VetRepository vetRepository;
+
+	public WelcomeController(OwnerRepository ownerRepository, VetRepository vetRepository) {
+		this.ownerRepository = ownerRepository;
+		this.vetRepository = vetRepository;
+	}
+
 	@GetMapping("/")
-	public String welcome() {
+	public String welcome(Model model) {
+		// Gather statistics
+		long ownerCount = ownerRepository.count();
+		long petCount = ownerRepository.countPets();
+		long vetCount = vetRepository.count();
+		long visitCount = ownerRepository.countVisits();
+
+		// Add to model
+		model.addAttribute("ownerCount", ownerCount);
+		model.addAttribute("petCount", petCount);
+		model.addAttribute("vetCount", vetCount);
+		model.addAttribute("visitCount", visitCount);
+
 		return "welcome";
 	}
 
